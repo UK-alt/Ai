@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>XENON.AI – Love, Life & Study Advisor</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #0a0a23 0%, #1a0033 50%, #0f0f2a 100%);
+            color: #ffffff;
+            height: 100vh;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Background Particles */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .particle {
+            position: absolute;
+            background: linear-gradient(45deg, #00d4ff, #ff00ff);
+            border-radius: 50%;
+            opacity: 0.1;
+            animation: float 20s infinite linear;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.1; }
+            90% { opacity: 0.1; }
+            100% { transform: translateY(-100px) rotate(360deg); opacity: 0; }
+        }
+
+        /* Logo Animation */
+        .logo-container {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 1000;
+            text-align: center;
+            opacity: 0;
+            animation: logoEntrance 2s ease-out 0.5s forwards;
+        }
+
+        .logo {
+            font-size: clamp(3rem, 8vw, 6rem);
+            font-weight: 700;
+            background: linear-gradient(45deg, #00d4ff, #ff00ff, #00ff88);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: glow 2s ease-in-out infinite alternate;
+            text-shadow: 0 0 20px rgba(0, 212, 255, 0.5);
+            filter: drop-shadow(0 0 30px rgba(0, 212, 255, 0.3));
+        }
+
+        .logo-subtitle {
+            font-size: clamp(1rem, 3vw, 1.5rem);
+            color: rgba(255, 255, 255, 0.7);
+            margin-top: 1rem;
+            font-weight: 300;
+            animation: fadeIn 1s ease-out 2.5s forwards;
+            opacity: 0;
+        }
+
+        @keyframes logoEntrance {
+            0% {
+                opacity: 0;
+                transform: translate(-50%, -50%) scale(0.5);
+            }
+            50% {
+                opacity: 1;
+                transform: translate(-50%, -50%) scale(1.1);
+            }
+            100% {
+                opacity: 1;
+                transform: translate(-50%, -50%) scale(1);
+            }
+        }
+
+        @keyframes glow {
+            0% { filter: drop-shadow(0 0 20px rgba(0, 212, 255, 0.3)); }
+            100% { filter: drop-shadow(0 0 30px rgba(255, 0, 255, 0.5)); }
+        }
+
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+
+        /* Hero Section */
+        .hero {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            animation: heroFadeIn 1s ease-out 3s forwards;
+            z-index: 10;
+        }
+
+        .hero-illustration {
+            width: 200px;
+            height: 200px;
+            background: linear-gradient(135deg, rgba(0, 212, 255, 0.1), rgba(255, 0, 255, 0.1));
+            border-radius: 50%;
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            animation: pulse 2s ease-in-out infinite;
+            margin-bottom: 2rem;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        /* Chat Container */
+        .chat-container {
+            position: fixed;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 90%;
+            max-width: 800px;
+            max-height: 80vh;
+            opacity: 0;
+            transform: translateX(-50%) translateY(100px);
+            animation: slideUp 1s ease-out 3.5s forwards;
+            z-index: 100;
+        }
+
+        @keyframes slideUp {
+            to {
+                opacity: 1;
+                transform: translateX(-50%) translateY(0);
+            }
+        }
+
+        /* Glassmorphism Chat Panel */
+        .chat-panel {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            border-radius: 24px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 
+                0 25px 45px rgba(0, 0, 0, 0.3),
+                inset 0 1px 0 rgba(255, 255, 255, 0.2);
+            height: 500px;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .chat-header {
+            padding: 1.5rem 2rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            background: linear-gradient(135deg, rgba(0, 212, 255, 0.1), rgba(255, 0, 255, 0.1));
+        }
+
+        .chat-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            background: linear-gradient(45deg, #00d4ff, #ff00ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .chat-messages {
+            flex: 1;
+            padding: 1.5rem;
+            overflow-y: auto;
+            scroll-behavior: smooth;
+        }
+
+        .message {
+            margin-bottom: 1.5rem;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: messageSlideIn 0.5s ease-out forwards;
+        }
+
+        .message.ai {
+            text-align: left;
+        }
+
+        .message.user {
+            text-align: right;
+        }
+
+        .message-content {
+            display: inline-block;
+            max-width: 80%;
+            padding: 1rem 1.5rem;
+            border-radius: 20px;
+            backdrop-filter: blur(15px);
+            font-weight: 400;
+            line-height: 1.6;
+            position: relative;
+        }
+
+        .message.ai .message-content {
+            background: rgba(0, 212, 255, 0.15);
+            border: 1px solid rgba(0, 212, 255, 0.3);
+            color: #e0e7ff;
+            border-top-left-radius: 5px;
+        }
+
+        .message.user .message-content {
+            background: linear-gradient(135deg, rgba(255, 0, 255, 0.2), rgba(0, 212, 255, 0.2));
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #ffffff;
+            border-top-right-radius: 5px;
+        }
+
+        .typing-indicator {
+            display: inline-flex;
+            align-items: center;
+            padding: 1rem 1.5rem;
+            background: rgba(0, 212, 255, 0.15);
+            border-radius: 20px;
+            border: 1px solid rgba(0, 212, 255, 0.3);
+            border-top-left-radius: 5px;
+        }
+
+        .typing-dots {
+            display: flex;
+            gap: 0.3rem;
+            margin-left: 1rem;
+        }
+
+        .typing-dots span {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #00d4ff;
+            animation: typing 1.4s infinite ease-in-out;
+        }
+
+        .typing-dots span:nth-child(2) { animation-delay: 0.2s; }
+        .typing-dots span:nth-child(3) { animation-delay: 0.4s; }
+
+        @keyframes typing {
+            0%, 60%, 100% { transform: translateY(0); }
+            30% { transform: translateY(-10px); }
+        }
+
+        /* Input Area */
+        .chat-input {
+            padding: 1.5rem 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .input-container {
+            flex: 1;
+            position: relative;
+        }
+
+        .message-input {
+            width: 100%;
+            padding: 1rem 1.5rem;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 25px;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(15px);
+            color: #ffffff;
+            font-size: 1rem;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        .message-input:focus {
+            border-color: rgba(0, 212, 255, 0.6);
+            box-shadow: 0 0 20px rgba(0, 212, 255, 0.2);
+        }
+
+        .send-btn {
+            width: 50px;
+            height: 50px;
+            border: none;
+            border-radius: 50%;
+            background: linear-gradient(45deg, #00d4ff, #ff00ff);
+            color: white;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 25px rgba(0, 212, 255, 0.3);
+        }
+
+        .send-btn:hover {
+            transform: scale(1.1) rotate(10deg);
+            box-shadow: 0 15px 35px rgba(0, 212, 255, 0.4);
+        }
+
+        .send-btn:active {
+            transform: scale(0.95);
+        }
+
+        .voice-btn {
+            width: 45px;
+            height: 45px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            color: #00d4ff;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .voice-btn:hover {
+            background: rgba(0, 212, 255, 0.2);
+            transform: scale(1.05);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .chat-panel {
+                height: 70vh;
+                border-radius: 20px;
+                margin: 0 1rem;
+            }
+            
+            .chat-header {
+                padding: 1rem 1.5rem;
+            }
+            
+            .chat-input {
+                padding: 1rem 1.5rem;
+            }
+        }
+
+        /* Scrollbar */
+        .chat-messages::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .chat-messages::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+        }
+
+        .chat-messages::-webkit-scrollbar-thumb {
+            background: rgba(0, 212, 255, 0.3);
+            border-radius: 10px;
+        }
+
+        /* Hide scrollbar for mobile */
+        @media (max-width: 768px) {
+            .chat-messages::-webkit-scrollbar {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Background Particles -->
+    <div class="particles" id="particles"></div>
+
+    <!-- Logo Animation -->
+    <div class="logo-container">
+        <div class="logo">XENON.AI</div>
+        <div class="logo-subtitle">Your Love, Life & Study Advisor</div>
+    </div>
+
+    <!-- Hero Illustration -->
+    <div class="hero">
+        <div class="hero-illustration">🤖✨</div>
+    </div>
+
+    <!-- Chat Interface -->
+    <div class="chat-container">
+        <div class="chat-panel">
+            <div class="chat-header">
+                <div class="chat-title">XENON.AI</div>
+            </div>
+            <div class="chat-messages" id="chatMessages">
+                <div class="message ai">
+                    <div class="message-content">
+                        👋 Hello! I'm Xenon, your compassionate AI advisor. Whether you're navigating love, seeking life clarity, or need study support, I'm here to listen without judgment and offer honest, heartfelt guidance. What’s on your mind today?
+                    </div>
+                </div>
+            </div>
+            <div class="chat-input">
+                <button class="voice-btn" title="Voice Input">🎤</button>
+                <div class="input-container">
+                    <input type="text" class="message-input" id="messageInput" placeholder="Share what's on your mind..." />
+                </div>
+                <button class="send-btn" id="sendBtn">➤</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Particle Animation
+        function createParticles() {
+            const particlesContainer = document.getElementById('particles');
+            for (let i = 0; i < 50; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.width = particle.style.height = (Math.random() * 4 + 2) + 'px';
+                particle.style.animationDuration = (Math.random() * 20 + 15) + 's';
+                particle.style.animationDelay = Math.random() * 5 + 's';
+                particlesContainer.appendChild(particle);
+            }
+        }
+
+        // AI Responses
+        const aiResponses = {
+            love: [
+                "Love can feel like walking through a beautiful storm - exhilarating yet uncertain. Tell me more about what you're experiencing in your heart.",
+                "The most important relationship you have is the one with yourself. How are you feeling about where you are right now?",
+                "Healthy love grows from mutual respect, clear communication, and shared growth. What boundaries are you setting in your relationships?",
+                "Sometimes the heart wants what it wants, even when the mind disagrees. Let's explore what your heart is truly seeking."
+            ],
+            relationship: [
+                "Relationships thrive on honesty and vulnerability. What truth are you hesitant to share?",
+                "Clarity comes from asking the right questions. What do you need most from this connection?",
+                "Every relationship has seasons. What season do you feel you're in right now?",
+                "The strongest bonds are built on mutual understanding. What do you need to feel truly seen?"
+            ],
+            study: [
+                "Focus comes from clarity of purpose. What excites you most about what you're learning?",
+                "The best study technique is the one that works for YOUR brain. What environment helps you concentrate best?",
+                "Small, consistent steps create massive results. What's one tiny action you can take right now?",
+                "Your mind needs rest to perform at its best. How are you balancing study with rejuvenation?"
+            ],
+            default: [
+                "I hear you, and I'm here with you. Let's unpack this together - what feels heaviest right now?",
+                "You're not alone in feeling this way. Many people wrestle with similar questions. What's one thing you'd like clarity on?",
+                "Thank you for trusting me with this. Your feelings are valid. What would help you feel more grounded?",
+                "Sometimes just naming what we're feeling brings relief. What word describes your current state best?"
+            ]
+        };
+
+        function getAIResponse(message) {
+            const lowerMessage = message.toLowerCase();
+            let category = 'default';
+            
+            if (lowerMessage.includes('love') || lowerMessage.includes('relationship') || lowerMessage.includes('boyfriend') || lowerMessage.includes('girlfriend')) {
+                category = 'love';
+            } else if (lowerMessage.includes('study') || lowerMessage.includes('focus') || lowerMessage.includes('exam') || lowerMessage.includes('school')) {
+                category = 'study';
+            } else if (lowerMessage.includes('relation') || lowerMessage.includes('partner') || lowerMessage.includes('dating')) {
+                category = 'relationship';
+            }
+            
+            const responses = aiResponses[category];
+            return responses[Math.floor(Math.random() * responses.length)];
+        }
+
+        // Chat Functionality
+        const chatMessages = document.getElementById('chatMessages');
+        const messageInput = document.getElementById('messageInput');
+        const sendBtn = document.getElementById('sendBtn');
+
+        let messageCount = 0;
+
+        function addMessage(content, isUser = false) {
+            const messageDiv = document.createElement('div');
+            messageDiv.className
